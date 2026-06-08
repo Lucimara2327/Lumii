@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#6c3ce1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lumi">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Lumi — Tradutor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SPLASH -->
+  <div id="splash">
+    <div class="splash-logo">
+      <div class="splash-l">L</div>
+      <div class="splash-glow"></div>
+    </div>
+    <p class="splash-name">Lumi</p>
+    <p class="splash-tagline">Tradutor inteligente</p>
+  </div>
+
+  <!-- APP -->
+  <div id="app" style="display:none">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-logo">
+        <div class="logo-mark">L</div>
+        <span class="logo-text">Lumi</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-header-btn" id="theme-btn" title="Modo claro/escuro">
+          <svg id="theme-icon-dark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg id="theme-icon-light" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="icon-header-btn" id="history-btn" title="Histórico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- LANGUAGE BAR -->
+      <div class="lang-bar">
+        <button class="lang-btn" id="lang-from-btn">
+          <span class="lang-flag" id="lang-from-flag">🇧🇷</span>
+          <span class="lang-name" id="lang-from-name">Português</span>
+          <svg class="lang-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="swap-btn" id="swap-btn" title="Trocar idiomas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+          </svg>
+        </button>
+        <button class="lang-btn" id="lang-to-btn">
+          <span class="lang-flag" id="lang-to-flag">🇺🇸</span>
+          <span class="lang-name" id="lang-to-name">Inglês</span>
+          <svg class="lang-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <!-- INPUT CARD -->
+      <div class="card input-card">
+        <textarea id="input-text" class="text-area" placeholder="Digite ou cole o texto aqui…" maxlength="30000"></textarea>
+        <div class="card-footer">
+          <span class="char-count"><span id="char-count">0</span> / 30k</span>
+          <div class="card-actions">
+            <button class="action-btn" id="paste-btn" title="Colar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M17 4h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1"/></svg>
+            </button>
+            <button class="action-btn" id="speak-input-btn" title="Ouvir original">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button class="action-btn danger" id="clear-btn" title="Limpar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSLATE BUTTON -->
+      <button class="translate-btn" id="translate-btn">
+        <span class="translate-btn-text">Traduzir</span>
+        <div class="translate-btn-loader" style="display:none">
+          <div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div>
+        </div>
+      </button>
+
+      <!-- OUTPUT CARD -->
+      <div class="card output-card" id="output-card" style="display:none">
+        <div class="output-lang-tag" id="output-lang-tag">EN</div>
+        <div class="output-text" id="output-text"></div>
+        <div class="card-footer">
+          <div class="quality-badge" id="quality-badge" style="display:none">
+            <span class="quality-dot"></span>
+            <span id="quality-text">Tradução natural</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn" id="copy-btn" title="Copiar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <button class="action-btn" id="speak-output-btn" title="Ouvir tradução">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NUANCES -->
+      <div class="nuances-card" id="nuances-card" style="display:none">
+        <div class="nuances-header">
+          <span class="nuances-icon">✦</span>
+          <span class="nuances-title">Nuances & contexto</span>
+        </div>
+        <div class="nuances-text" id="nuances-text"></div>
+      </div>
+
+      <!-- Espaço para o FAB não cobrir conteúdo -->
+      <div style="height:80px"></div>
+
+    </main>
+
+    <!-- FAB ESTILO -->
+    <div class="fab-wrap" id="fab-wrap">
+      <div class="fab-menu" id="fab-menu" style="display:none">
+        <button class="fab-item" data-tone="natural">🌿 Natural (nativo)</button>
+        <button class="fab-item" data-tone="informal">😊 Informal</button>
+        <button class="fab-item" data-tone="formal">👔 Formal</button>
+        <button class="fab-item" data-tone="profissional">💼 Profissional</button>
+        <button class="fab-item" data-tone="melhorar">✨ Melhorar texto</button>
+      </div>
+      <button class="fab-btn" id="fab-btn" title="Estilo de tradução">
+        <span class="fab-label" id="fab-label">Aa</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- MODAL IDIOMA -->
+  <div id="lang-modal" class="modal" style="display:none">
+    <div class="modal-overlay" id="lang-modal-overlay"></div>
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h3 class="modal-title" id="lang-modal-title">Escolha o idioma</h3>
+      <div class="lang-search-wrap">
+        <input type="text" id="lang-search" class="lang-search" placeholder="Buscar idioma…">
+      </div>
+      <div class="lang-list" id="lang-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL HISTÓRICO (página completa) -->
+  <div id="history-page" class="history-page" style="display:none">
+    <div class="history-page-header">
+      <button class="back-btn" id="history-back-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <h2 class="history-page-title">Histórico</h2>
+      <button class="clear-history-btn" id="clear-history-btn">Limpar tudo</button>
+    </div>
+    <div class="history-list" id="history-list"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
